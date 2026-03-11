@@ -1,0 +1,488 @@
+{
+	"version": 1,
+	"status": "in-progress",
+	"specId": "DirectorNotesStandalone",
+	"featureName": "Director's Notes",
+	"featureSlug": "director-notes",
+	"manifestPath": "capture/manifests/director-notes/director-notes-capture-manifest.json",
+	"directories": {
+		"live": "capture/live/director-notes",
+		"docs": "capture/docs/director-notes",
+		"derived": "capture/derived/director-notes",
+		"manifests": "capture/manifests/director-notes",
+		"recordings": "capture/recordings/director-notes"
+	},
+	"captures": [
+		{
+			"id": "director-modal-open",
+			"feature": "Director's Notes Modal Open",
+			"mode": "live-capture",
+			"sourceRef": "src/renderer/components/DirectorNotes/DirectorNotesModal.tsx",
+			"notes": "Capture the modal opening with the visible tab order `Help`, `Unified History`, and `AI Overview`.",
+			"required": true
+		},
+		{
+			"id": "director-unified-history",
+			"feature": "Director's Notes Unified History",
+			"mode": "live-capture",
+			"sourceRef": "src/renderer/components/DirectorNotes/UnifiedHistoryTab.tsx",
+			"notes": "Capture the stats row, filters, search, and dense history rows in the default `Unified History` view.",
+			"required": true
+		},
+		{
+			"id": "director-history-detail",
+			"feature": "Director Notes History Detail",
+			"mode": "live-capture",
+			"sourceRef": "src/renderer/components/HistoryDetailModal.tsx",
+			"notes": "Capture the detail modal proving the timeline is actionable and can route back to the originating session.",
+			"required": true
+		},
+		{
+			"id": "director-ai-overview-loading",
+			"feature": "Director's Notes AI Overview Loading",
+			"mode": "live-capture",
+			"sourceRef": "src/renderer/components/DirectorNotes/AIOverviewTab.tsx",
+			"notes": "Capture the background generation state so the synopsis feels grounded in actual history processing before the user leaves `Unified History`.",
+			"required": true
+		},
+		{
+			"id": "director-ai-overview-ready",
+			"feature": "Director's Notes AI Overview Ready",
+			"mode": "live-capture",
+			"sourceRef": "src/renderer/components/DirectorNotes/AIOverviewTab.tsx",
+			"notes": "Capture the ready synopsis with lookback, `Regenerate`, `Save`, and `Copy` controls visible; if using the checked-in screenshot fallback, reconstruct the current control label from source.",
+			"required": true
+		},
+		{
+			"id": "director-evidence-link",
+			"feature": "Director Notes Evidence Link",
+			"mode": "derived-asset",
+			"sourceRef": "src/main/ipc/handlers/director-notes.ts",
+			"notes": "Represent the link between history-file evidence and the generated synopsis so the summary is framed as grounded, not freeform.",
+			"required": true
+		}
+	],
+	"assets": [
+		{
+			"id": "director-modal-shell",
+			"kind": "doc-capture",
+			"label": "Director Notes modal shell reference",
+			"plannedSource": "capture/docs/director-notes/unified-history-reference.png",
+			"usage": "Scene 1 fallback reference for the modal shell and tab strip while the composition preserves the current shipped tab order and labels.",
+			"required": true,
+			"bucket": "docs",
+			"featureSlug": "director-notes",
+			"mediaType": "image",
+			"metadata": {
+				"relativePath": "capture/docs/director-notes/unified-history-reference.png",
+				"bucket": "docs",
+				"featureSlug": "director-notes",
+				"fileName": "unified-history-reference.png",
+				"stem": "unified-history-reference",
+				"extension": "png",
+				"mediaType": "image"
+			},
+			"sourceStatus": "captured",
+			"capturedPath": "capture/docs/director-notes/unified-history-reference.png"
+		},
+		{
+			"id": "director-history-controls",
+			"kind": "doc-capture",
+			"label": "Unified History reference capture",
+			"plannedSource": "capture/docs/director-notes/unified-history-reference.png",
+			"usage": "Scenes 2 and 3 fallback reference for the shipped `Unified History` list, stats bar, and tab strip while the filtering and detail beats stay reconstruction-first.",
+			"required": true,
+			"bucket": "docs",
+			"featureSlug": "director-notes",
+			"mediaType": "image",
+			"metadata": {
+				"relativePath": "capture/docs/director-notes/unified-history-reference.png",
+				"bucket": "docs",
+				"featureSlug": "director-notes",
+				"fileName": "unified-history-reference.png",
+				"stem": "unified-history-reference",
+				"extension": "png",
+				"mediaType": "image"
+			},
+			"sourceStatus": "captured",
+			"capturedPath": "capture/docs/director-notes/unified-history-reference.png"
+		},
+		{
+			"id": "director-history-detail-card",
+			"kind": "reconstructed-ui",
+			"label": "History detail proof asset",
+			"plannedSource": "capture/derived/director-notes/history-detail-proof.json",
+			"usage": "Scene 3 reconstructed-ui reference proving the detail modal, arrow navigation, and session jump-back behavior when no checked-in screenshot exists.",
+			"required": true,
+			"bucket": "derived",
+			"featureSlug": "director-notes",
+			"mediaType": "data",
+			"metadata": {
+				"relativePath": "capture/derived/director-notes/history-detail-proof.json",
+				"bucket": "derived",
+				"featureSlug": "director-notes",
+				"fileName": "history-detail-proof.json",
+				"stem": "history-detail-proof",
+				"extension": "json",
+				"mediaType": "data"
+			},
+			"sourceStatus": "derived",
+			"capturedPath": "capture/derived/director-notes/history-detail-proof.json"
+		},
+		{
+			"id": "director-ai-overview-loading-card",
+			"kind": "reconstructed-ui",
+			"label": "AI Overview loading proof asset",
+			"plannedSource": "capture/derived/director-notes/ai-overview-loading-proof.json",
+			"usage": "Scene 4 reconstructed-ui reference for the loading state where `AI Overview` is warming in the background before the tab becomes ready.",
+			"required": true,
+			"bucket": "derived",
+			"featureSlug": "director-notes",
+			"mediaType": "data",
+			"metadata": {
+				"relativePath": "capture/derived/director-notes/ai-overview-loading-proof.json",
+				"bucket": "derived",
+				"featureSlug": "director-notes",
+				"fileName": "ai-overview-loading-proof.json",
+				"stem": "ai-overview-loading-proof",
+				"extension": "json",
+				"mediaType": "data"
+			},
+			"sourceStatus": "derived",
+			"capturedPath": "capture/derived/director-notes/ai-overview-loading-proof.json"
+		},
+		{
+			"id": "director-ai-overview-ready-card",
+			"kind": "doc-capture",
+			"label": "AI Overview ready reference capture",
+			"plannedSource": "capture/docs/director-notes/ai-overview-ready-reference.png",
+			"usage": "Scenes 5 and 6 fallback reference for the synopsis-ready layout while the composition preserves the current `Regenerate` label from source.",
+			"required": true,
+			"bucket": "docs",
+			"featureSlug": "director-notes",
+			"mediaType": "image",
+			"metadata": {
+				"relativePath": "capture/docs/director-notes/ai-overview-ready-reference.png",
+				"bucket": "docs",
+				"featureSlug": "director-notes",
+				"fileName": "ai-overview-ready-reference.png",
+				"stem": "ai-overview-ready-reference",
+				"extension": "png",
+				"mediaType": "image"
+			},
+			"sourceStatus": "captured",
+			"capturedPath": "capture/docs/director-notes/ai-overview-ready-reference.png"
+		},
+		{
+			"id": "director-grounded-synthesis-overlay",
+			"kind": "motion-graphic",
+			"label": "Grounded synthesis overlay",
+			"plannedSource": "capture/derived/director-notes/evidence-link.json",
+			"usage": "Scene 6 overlay connecting the timeline evidence to the generated summary.",
+			"required": true,
+			"bucket": "derived",
+			"featureSlug": "director-notes",
+			"mediaType": "data",
+			"metadata": {
+				"relativePath": "capture/derived/director-notes/evidence-link.json",
+				"bucket": "derived",
+				"featureSlug": "director-notes",
+				"fileName": "evidence-link.json",
+				"stem": "evidence-link",
+				"extension": "json",
+				"mediaType": "data"
+			},
+			"sourceStatus": "derived",
+			"capturedPath": "capture/derived/director-notes/evidence-link.json"
+		}
+	],
+	"sceneMappings": [
+		{
+			"sceneId": "director-notes-standalone-open",
+			"sceneNumber": 1,
+			"purpose": "Frame fragmented agent oversight as a real operational burden before the feature resolves it.",
+			"captureIds": ["director-modal-open"],
+			"assetPlaceholderIds": ["director-modal-shell"],
+			"recordingPath": "capture/recordings/director-notes/s01-director-notes-standalone-open.mov",
+			"cropPlan": [
+				{
+					"ratio": "16:9",
+					"framing": "Use the authored 1920x1080 master frame for capture logging and trims.",
+					"safeZone": "Keep the full master frame available so later trims can derive square and vertical crops without re-recording."
+				},
+				{
+					"ratio": "1:1",
+					"framing": "Center the stats row, filter pills, and synopsis header while using tighter crops for long timeline rows or markdown paragraphs.",
+					"safeZone": "Keep `Unified History`, `AI Overview`, and the key control strip inside the middle crop so the story still reads without peripheral list density."
+				},
+				{
+					"ratio": "9:16",
+					"framing": "Stack the history controls and synopsis header as vertical story beats, using list rows and markdown blocks as guided inserts instead of full-width panels.",
+					"safeZone": "Protect tab labels, control buttons, and the active summary section in a tall central column with animated transitions between evidence and synthesis."
+				}
+			],
+			"sources": [
+				{
+					"captureId": "director-modal-open",
+					"plannedMode": "live-capture",
+					"sourceRef": "src/renderer/components/DirectorNotes/DirectorNotesModal.tsx",
+					"required": true,
+					"sourceStatus": "resolved",
+					"resolvedSourcePath": "capture/docs/director-notes/unified-history-reference.png",
+					"fallbackAssetIds": ["director-modal-shell"],
+					"notes": "Source type: screenshot fallback. Resolved from the checked-in Unified History screenshot copied into capture/docs/director-notes/unified-history-reference.png because it already shows the modal shell and tab strip. A safe live attempt succeeded via `pnpm dev:demo` on 2026-03-10, but the fresh demo profile did not expose seeded feature data rich enough for autonomous end-to-end capture."
+				}
+			]
+		},
+		{
+			"sceneId": "director-notes-standalone-history",
+			"sceneNumber": 2,
+			"purpose": "Show `Unified History` as the central operational control surface.",
+			"captureIds": ["director-unified-history"],
+			"assetPlaceholderIds": ["director-history-controls"],
+			"recordingPath": "capture/recordings/director-notes/s02-director-notes-standalone-history.mov",
+			"cropPlan": [
+				{
+					"ratio": "16:9",
+					"framing": "Use the authored 1920x1080 master frame for capture logging and trims.",
+					"safeZone": "Keep the full master frame available so later trims can derive square and vertical crops without re-recording."
+				},
+				{
+					"ratio": "1:1",
+					"framing": "Center the stats row, filter pills, and synopsis header while using tighter crops for long timeline rows or markdown paragraphs.",
+					"safeZone": "Keep `Unified History`, `AI Overview`, and the key control strip inside the middle crop so the story still reads without peripheral list density."
+				},
+				{
+					"ratio": "9:16",
+					"framing": "Stack the history controls and synopsis header as vertical story beats, using list rows and markdown blocks as guided inserts instead of full-width panels.",
+					"safeZone": "Protect tab labels, control buttons, and the active summary section in a tall central column with animated transitions between evidence and synthesis."
+				}
+			],
+			"sources": [
+				{
+					"captureId": "director-unified-history",
+					"plannedMode": "live-capture",
+					"sourceRef": "src/renderer/components/DirectorNotes/UnifiedHistoryTab.tsx",
+					"required": true,
+					"sourceStatus": "resolved",
+					"resolvedSourcePath": "capture/docs/director-notes/unified-history-reference.png",
+					"fallbackAssetIds": ["director-history-controls"],
+					"notes": "Source type: screenshot fallback. Resolved from the checked-in Unified History screenshot copied into capture/docs/director-notes/unified-history-reference.png. A safe live attempt succeeded via `pnpm dev:demo` on 2026-03-10, but the fresh demo profile did not expose seeded feature data rich enough for autonomous end-to-end capture."
+				}
+			]
+		},
+		{
+			"sceneId": "director-notes-standalone-detail",
+			"sceneNumber": 3,
+			"purpose": "Prove the history is actionable, not passive reporting.",
+			"captureIds": ["director-unified-history", "director-history-detail"],
+			"assetPlaceholderIds": ["director-history-controls", "director-history-detail-card"],
+			"recordingPath": "capture/recordings/director-notes/s03-director-notes-standalone-detail.mov",
+			"cropPlan": [
+				{
+					"ratio": "16:9",
+					"framing": "Use the authored 1920x1080 master frame for capture logging and trims.",
+					"safeZone": "Keep the full master frame available so later trims can derive square and vertical crops without re-recording."
+				},
+				{
+					"ratio": "1:1",
+					"framing": "Center the stats row, filter pills, and synopsis header while using tighter crops for long timeline rows or markdown paragraphs.",
+					"safeZone": "Keep `Unified History`, `AI Overview`, and the key control strip inside the middle crop so the story still reads without peripheral list density."
+				},
+				{
+					"ratio": "9:16",
+					"framing": "Stack the history controls and synopsis header as vertical story beats, using list rows and markdown blocks as guided inserts instead of full-width panels.",
+					"safeZone": "Protect tab labels, control buttons, and the active summary section in a tall central column with animated transitions between evidence and synthesis."
+				}
+			],
+			"sources": [
+				{
+					"captureId": "director-unified-history",
+					"plannedMode": "live-capture",
+					"sourceRef": "src/renderer/components/DirectorNotes/UnifiedHistoryTab.tsx",
+					"required": true,
+					"sourceStatus": "resolved",
+					"resolvedSourcePath": "capture/docs/director-notes/unified-history-reference.png",
+					"fallbackAssetIds": ["director-history-controls", "director-history-detail-card"],
+					"notes": "Source type: screenshot fallback. Resolved from the checked-in Unified History screenshot copied into capture/docs/director-notes/unified-history-reference.png. A safe live attempt succeeded via `pnpm dev:demo` on 2026-03-10, but the fresh demo profile did not expose seeded feature data rich enough for autonomous end-to-end capture."
+				},
+				{
+					"captureId": "director-history-detail",
+					"plannedMode": "live-capture",
+					"sourceRef": "src/renderer/components/HistoryDetailModal.tsx",
+					"required": true,
+					"sourceStatus": "resolved",
+					"resolvedSourcePath": "docs/research/reconstructions/director-notes-history-detail-reconstruction.md",
+					"fallbackAssetIds": ["director-history-controls", "director-history-detail-card"],
+					"notes": "Source type: reconstructed UI. Resolved to the History Detail reconstruction note because no checked-in screenshot shows the detail modal state."
+				}
+			]
+		},
+		{
+			"sceneId": "director-notes-standalone-ai-loading",
+			"sceneNumber": 4,
+			"purpose": "Show that synthesis starts from the same evidence before the user even leaves the timeline.",
+			"captureIds": ["director-ai-overview-loading"],
+			"assetPlaceholderIds": ["director-ai-overview-loading-card"],
+			"recordingPath": "capture/recordings/director-notes/s04-director-notes-standalone-ai-loading.mov",
+			"cropPlan": [
+				{
+					"ratio": "16:9",
+					"framing": "Use the authored 1920x1080 master frame for capture logging and trims.",
+					"safeZone": "Keep the full master frame available so later trims can derive square and vertical crops without re-recording."
+				},
+				{
+					"ratio": "1:1",
+					"framing": "Center the stats row, filter pills, and synopsis header while using tighter crops for long timeline rows or markdown paragraphs.",
+					"safeZone": "Keep `Unified History`, `AI Overview`, and the key control strip inside the middle crop so the story still reads without peripheral list density."
+				},
+				{
+					"ratio": "9:16",
+					"framing": "Stack the history controls and synopsis header as vertical story beats, using list rows and markdown blocks as guided inserts instead of full-width panels.",
+					"safeZone": "Protect tab labels, control buttons, and the active summary section in a tall central column with animated transitions between evidence and synthesis."
+				}
+			],
+			"sources": [
+				{
+					"captureId": "director-ai-overview-loading",
+					"plannedMode": "live-capture",
+					"sourceRef": "src/renderer/components/DirectorNotes/AIOverviewTab.tsx",
+					"required": true,
+					"sourceStatus": "resolved",
+					"resolvedSourcePath": "docs/research/reconstructions/director-notes-ai-overview-loading-reconstruction.md",
+					"fallbackAssetIds": ["director-ai-overview-loading-card"],
+					"notes": "Source type: reconstructed UI. Resolved to the AI Overview loading reconstruction note because the shipped planning story needs the background generation state while `Unified History` remains active."
+				}
+			]
+		},
+		{
+			"sceneId": "director-notes-standalone-ai-ready",
+			"sceneNumber": 5,
+			"purpose": "Resolve into the ready synopsis with export controls.",
+			"captureIds": ["director-ai-overview-ready"],
+			"assetPlaceholderIds": ["director-ai-overview-ready-card"],
+			"recordingPath": "capture/recordings/director-notes/s05-director-notes-standalone-ai-ready.mov",
+			"cropPlan": [
+				{
+					"ratio": "16:9",
+					"framing": "Use the authored 1920x1080 master frame for capture logging and trims.",
+					"safeZone": "Keep the full master frame available so later trims can derive square and vertical crops without re-recording."
+				},
+				{
+					"ratio": "1:1",
+					"framing": "Center the stats row, filter pills, and synopsis header while using tighter crops for long timeline rows or markdown paragraphs.",
+					"safeZone": "Keep `Unified History`, `AI Overview`, and the key control strip inside the middle crop so the story still reads without peripheral list density."
+				},
+				{
+					"ratio": "9:16",
+					"framing": "Stack the history controls and synopsis header as vertical story beats, using list rows and markdown blocks as guided inserts instead of full-width panels.",
+					"safeZone": "Protect tab labels, control buttons, and the active summary section in a tall central column with animated transitions between evidence and synthesis."
+				}
+			],
+			"sources": [
+				{
+					"captureId": "director-ai-overview-ready",
+					"plannedMode": "live-capture",
+					"sourceRef": "src/renderer/components/DirectorNotes/AIOverviewTab.tsx",
+					"required": true,
+					"sourceStatus": "resolved",
+					"resolvedSourcePath": "capture/docs/director-notes/ai-overview-ready-reference.png",
+					"fallbackAssetIds": ["director-ai-overview-ready-card"],
+					"notes": "Source type: screenshot fallback. Resolved from the checked-in AI Overview screenshot copied into capture/docs/director-notes/ai-overview-ready-reference.png. A safe live attempt succeeded via `pnpm dev:demo` on 2026-03-10, but the fresh demo profile did not expose seeded feature data rich enough for autonomous end-to-end capture. The screenshot still shows `Refresh`, so scene implementation should reconstruct the current `Regenerate` label from source."
+				}
+			]
+		},
+		{
+			"sceneId": "director-notes-standalone-close",
+			"sceneNumber": 6,
+			"purpose": "Close on faster project check-ins built from evidence first and synthesis second.",
+			"captureIds": [
+				"director-unified-history",
+				"director-ai-overview-ready",
+				"director-evidence-link"
+			],
+			"assetPlaceholderIds": [
+				"director-history-controls",
+				"director-ai-overview-ready-card",
+				"director-grounded-synthesis-overlay"
+			],
+			"recordingPath": "capture/recordings/director-notes/s06-director-notes-standalone-close.mov",
+			"cropPlan": [
+				{
+					"ratio": "16:9",
+					"framing": "Use the authored 1920x1080 master frame for capture logging and trims.",
+					"safeZone": "Keep the full master frame available so later trims can derive square and vertical crops without re-recording."
+				},
+				{
+					"ratio": "1:1",
+					"framing": "Center the stats row, filter pills, and synopsis header while using tighter crops for long timeline rows or markdown paragraphs.",
+					"safeZone": "Keep `Unified History`, `AI Overview`, and the key control strip inside the middle crop so the story still reads without peripheral list density."
+				},
+				{
+					"ratio": "9:16",
+					"framing": "Stack the history controls and synopsis header as vertical story beats, using list rows and markdown blocks as guided inserts instead of full-width panels.",
+					"safeZone": "Protect tab labels, control buttons, and the active summary section in a tall central column with animated transitions between evidence and synthesis."
+				}
+			],
+			"sources": [
+				{
+					"captureId": "director-unified-history",
+					"plannedMode": "live-capture",
+					"sourceRef": "src/renderer/components/DirectorNotes/UnifiedHistoryTab.tsx",
+					"required": true,
+					"sourceStatus": "resolved",
+					"resolvedSourcePath": "capture/docs/director-notes/unified-history-reference.png",
+					"fallbackAssetIds": [
+						"director-history-controls",
+						"director-ai-overview-ready-card",
+						"director-grounded-synthesis-overlay"
+					],
+					"notes": "Source type: screenshot fallback. Resolved from the checked-in Unified History screenshot copied into capture/docs/director-notes/unified-history-reference.png. A safe live attempt succeeded via `pnpm dev:demo` on 2026-03-10, but the fresh demo profile did not expose seeded feature data rich enough for autonomous end-to-end capture."
+				},
+				{
+					"captureId": "director-ai-overview-ready",
+					"plannedMode": "live-capture",
+					"sourceRef": "src/renderer/components/DirectorNotes/AIOverviewTab.tsx",
+					"required": true,
+					"sourceStatus": "resolved",
+					"resolvedSourcePath": "capture/docs/director-notes/ai-overview-ready-reference.png",
+					"fallbackAssetIds": [
+						"director-history-controls",
+						"director-ai-overview-ready-card",
+						"director-grounded-synthesis-overlay"
+					],
+					"notes": "Source type: screenshot fallback. Resolved from the checked-in AI Overview screenshot copied into capture/docs/director-notes/ai-overview-ready-reference.png. A safe live attempt succeeded via `pnpm dev:demo` on 2026-03-10, but the fresh demo profile did not expose seeded feature data rich enough for autonomous end-to-end capture. The screenshot still shows `Refresh`, so scene implementation should reconstruct the current `Regenerate` label from source."
+				},
+				{
+					"captureId": "director-evidence-link",
+					"plannedMode": "derived-asset",
+					"sourceRef": "src/main/ipc/handlers/director-notes.ts",
+					"required": true,
+					"sourceStatus": "resolved",
+					"resolvedSourcePath": "docs/research/reconstructions/director-notes-evidence-link-reconstruction.md",
+					"fallbackAssetIds": [
+						"director-history-controls",
+						"director-ai-overview-ready-card",
+						"director-grounded-synthesis-overlay"
+					],
+					"notes": "Source type: reconstructed UI. Resolved to the evidence-link reconstruction note, with the motion-graphic companion asset in capture/derived/director-notes/evidence-link.json."
+				}
+			]
+		}
+	],
+	"aspectRatioIntent": {
+		"primary": "16:9",
+		"adaptations": [
+			{
+				"ratio": "1:1",
+				"framing": "Center the stats row, filter pills, and synopsis header while using tighter crops for long timeline rows or markdown paragraphs.",
+				"safeZone": "Keep `Unified History`, `AI Overview`, and the key control strip inside the middle crop so the story still reads without peripheral list density."
+			},
+			{
+				"ratio": "9:16",
+				"framing": "Stack the history controls and synopsis header as vertical story beats, using list rows and markdown blocks as guided inserts instead of full-width panels.",
+				"safeZone": "Protect tab labels, control buttons, and the active summary section in a tall central column with animated transitions between evidence and synthesis."
+			}
+		]
+	}
+}

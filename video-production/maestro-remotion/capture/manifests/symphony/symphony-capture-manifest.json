@@ -1,0 +1,490 @@
+{
+	"version": 1,
+	"status": "in-progress",
+	"specId": "SymphonyStandalone",
+	"featureName": "Maestro Symphony",
+	"featureSlug": "symphony",
+	"manifestPath": "capture/manifests/symphony/symphony-capture-manifest.json",
+	"directories": {
+		"live": "capture/live/symphony",
+		"docs": "capture/docs/symphony",
+		"derived": "capture/derived/symphony",
+		"manifests": "capture/manifests/symphony",
+		"recordings": "capture/recordings/symphony"
+	},
+	"captures": [
+		{
+			"id": "symphony-projects-browse",
+			"feature": "Maestro Symphony Projects Browse",
+			"mode": "live-capture",
+			"sourceRef": "src/renderer/components/SymphonyModal.tsx",
+			"notes": "Capture the `Projects` tab with repository cards, search, filters, and issue counts in a real Maestro session.",
+			"required": true
+		},
+		{
+			"id": "symphony-issue-detail-preview",
+			"feature": "Symphony Issue Detail And Document Preview",
+			"mode": "live-capture",
+			"sourceRef": "src/renderer/components/SymphonyModal.tsx",
+			"notes": "Capture one selected issue with `Available Issues`, `Blocked`, and the Auto Run document preview controls visible together.",
+			"required": true
+		},
+		{
+			"id": "symphony-create-agent-modal",
+			"feature": "Symphony Create Symphony Agent",
+			"mode": "live-capture",
+			"sourceRef": "src/renderer/components/AgentCreationDialog.tsx",
+			"notes": "Capture the `Create Symphony Agent` dialog with provider selection, session naming, and working directory ready to confirm.",
+			"required": true
+		},
+		{
+			"id": "symphony-setup-proof",
+			"feature": "Symphony Setup Proof",
+			"mode": "derived-asset",
+			"sourceRef": "src/main/services/symphony-runner.ts",
+			"notes": "Represent the source-of-truth setup steps: clone, branch, empty commit, draft PR, and Auto Run doc staging.",
+			"required": true
+		},
+		{
+			"id": "symphony-active-proof",
+			"feature": "Symphony Active Contribution",
+			"mode": "live-capture",
+			"sourceRef": "src/renderer/components/SymphonyModal.tsx",
+			"notes": "Capture or reconstruct the current `Active` contribution card with status badge, draft PR state, document progress, token usage, sync affordance, and review readiness.",
+			"required": true
+		},
+		{
+			"id": "symphony-history-stats-proof",
+			"feature": "Symphony History And Stats",
+			"mode": "live-capture",
+			"sourceRef": "src/renderer/components/SymphonyModal.tsx",
+			"notes": "Capture `History` or `Stats` proof that contribution progress and milestones persist after activation.",
+			"required": true
+		}
+	],
+	"assets": [
+		{
+			"id": "symphony-projects-hero",
+			"kind": "doc-capture",
+			"label": "Projects browse reference capture",
+			"plannedSource": "capture/docs/symphony/projects-browse-reference.png",
+			"usage": "Scenes 1 and 2 fallback reference for repository browsing and issue selection while the composition stays reconstruction-first.",
+			"required": true,
+			"bucket": "docs",
+			"featureSlug": "symphony",
+			"mediaType": "image",
+			"metadata": {
+				"relativePath": "capture/docs/symphony/projects-browse-reference.png",
+				"bucket": "docs",
+				"featureSlug": "symphony",
+				"fileName": "projects-browse-reference.png",
+				"stem": "projects-browse-reference",
+				"extension": "png",
+				"mediaType": "image"
+			},
+			"sourceStatus": "captured",
+			"capturedPath": "capture/docs/symphony/projects-browse-reference.png"
+		},
+		{
+			"id": "symphony-doc-preview-inset",
+			"kind": "doc-capture",
+			"label": "Issue document preview inset",
+			"plannedSource": "capture/docs/symphony/issue-detail-reference.png",
+			"usage": "Scene 2 support asset for document preview readability and split-pane issue detail fidelity in tighter crops.",
+			"required": true,
+			"bucket": "docs",
+			"featureSlug": "symphony",
+			"mediaType": "image",
+			"metadata": {
+				"relativePath": "capture/docs/symphony/issue-detail-reference.png",
+				"bucket": "docs",
+				"featureSlug": "symphony",
+				"fileName": "issue-detail-reference.png",
+				"stem": "issue-detail-reference",
+				"extension": "png",
+				"mediaType": "image"
+			},
+			"sourceStatus": "captured",
+			"capturedPath": "capture/docs/symphony/issue-detail-reference.png"
+		},
+		{
+			"id": "symphony-create-agent-focus",
+			"kind": "doc-capture",
+			"label": "Create Symphony Agent handoff reference",
+			"plannedSource": "capture/docs/symphony/create-agent-reference.png",
+			"usage": "Scenes 3 and 4 fallback reference for the activation shell while the dialog itself is reconstructed to current product terminology.",
+			"required": true,
+			"bucket": "docs",
+			"featureSlug": "symphony",
+			"mediaType": "image",
+			"metadata": {
+				"relativePath": "capture/docs/symphony/create-agent-reference.png",
+				"bucket": "docs",
+				"featureSlug": "symphony",
+				"fileName": "create-agent-reference.png",
+				"stem": "create-agent-reference",
+				"extension": "png",
+				"mediaType": "image"
+			},
+			"sourceStatus": "captured",
+			"capturedPath": "capture/docs/symphony/create-agent-reference.png"
+		},
+		{
+			"id": "symphony-automation-checklist",
+			"kind": "motion-graphic",
+			"label": "Automation proof checklist overlay",
+			"plannedSource": "capture/derived/symphony/setup-checklist.json",
+			"usage": "Scene 4 source-of-truth visualization for clone, branch, doc staging, and draft PR setup.",
+			"required": true,
+			"bucket": "derived",
+			"featureSlug": "symphony",
+			"mediaType": "data",
+			"metadata": {
+				"relativePath": "capture/derived/symphony/setup-checklist.json",
+				"bucket": "derived",
+				"featureSlug": "symphony",
+				"fileName": "setup-checklist.json",
+				"stem": "setup-checklist",
+				"extension": "json",
+				"mediaType": "data"
+			},
+			"sourceStatus": "derived",
+			"capturedPath": "capture/derived/symphony/setup-checklist.json"
+		},
+		{
+			"id": "symphony-active-card-proof",
+			"kind": "doc-capture",
+			"label": "Active contribution proof reference",
+			"plannedSource": "capture/docs/symphony/active-card-reference.png",
+			"usage": "Scene 5 fallback reference for contribution-card layout and pacing while the rendered state follows the current draft-PR-aware product behavior.",
+			"required": true,
+			"bucket": "docs",
+			"featureSlug": "symphony",
+			"mediaType": "image",
+			"metadata": {
+				"relativePath": "capture/docs/symphony/active-card-reference.png",
+				"bucket": "docs",
+				"featureSlug": "symphony",
+				"fileName": "active-card-reference.png",
+				"stem": "active-card-reference",
+				"extension": "png",
+				"mediaType": "image"
+			},
+			"sourceStatus": "captured",
+			"capturedPath": "capture/docs/symphony/active-card-reference.png"
+		},
+		{
+			"id": "symphony-history-proof",
+			"kind": "doc-capture",
+			"label": "History proof reference",
+			"plannedSource": "capture/docs/symphony/history-proof-reference.png",
+			"usage": "Scene 6 fallback reference for completed contribution rows and merged-state proof before the closing stats settle.",
+			"required": true,
+			"bucket": "docs",
+			"featureSlug": "symphony",
+			"mediaType": "image",
+			"metadata": {
+				"relativePath": "capture/docs/symphony/history-proof-reference.png",
+				"bucket": "docs",
+				"featureSlug": "symphony",
+				"fileName": "history-proof-reference.png",
+				"stem": "history-proof-reference",
+				"extension": "png",
+				"mediaType": "image"
+			},
+			"sourceStatus": "captured",
+			"capturedPath": "capture/docs/symphony/history-proof-reference.png"
+		},
+		{
+			"id": "symphony-stats-proof",
+			"kind": "doc-capture",
+			"label": "Stats proof reference",
+			"plannedSource": "capture/docs/symphony/stats-proof-reference.png",
+			"usage": "Scene 6 closing proof for milestones, token donation, and measurable contribution output.",
+			"required": true,
+			"bucket": "docs",
+			"featureSlug": "symphony",
+			"mediaType": "image",
+			"metadata": {
+				"relativePath": "capture/docs/symphony/stats-proof-reference.png",
+				"bucket": "docs",
+				"featureSlug": "symphony",
+				"fileName": "stats-proof-reference.png",
+				"stem": "stats-proof-reference",
+				"extension": "png",
+				"mediaType": "image"
+			},
+			"sourceStatus": "captured",
+			"capturedPath": "capture/docs/symphony/stats-proof-reference.png"
+		}
+	],
+	"sceneMappings": [
+		{
+			"sceneId": "symphony-standalone-projects-browse",
+			"sceneNumber": 1,
+			"purpose": "Establish contribution inventory and repository credibility before any setup begins.",
+			"captureIds": ["symphony-projects-browse"],
+			"assetPlaceholderIds": ["symphony-projects-hero"],
+			"recordingPath": "capture/recordings/symphony/s01-symphony-standalone-projects-browse.mov",
+			"cropPlan": [
+				{
+					"ratio": "16:9",
+					"framing": "Use the authored 1920x1080 master frame for capture logging and trims.",
+					"safeZone": "Keep the full master frame available so later trims can derive square and vertical crops without re-recording."
+				},
+				{
+					"ratio": "1:1",
+					"framing": "Center the selected project, issue detail, and activation CTA while secondary repository chrome compresses into the side safe zone.",
+					"safeZone": "Keep `Projects`, issue status, and `Start Symphony` inside the central 1080x1080 crop so the handoff remains readable without voiceover."
+				},
+				{
+					"ratio": "9:16",
+					"framing": "Use vertical camera moves from project list to issue detail and then into the `Create Symphony Agent` handoff rather than showing the entire modal width at once.",
+					"safeZone": "Protect the selected issue, document preview label, and activation controls inside a stacked vertical safe zone with supporting details demoted to inserts."
+				}
+			],
+			"sources": [
+				{
+					"captureId": "symphony-projects-browse",
+					"plannedMode": "live-capture",
+					"sourceRef": "src/renderer/components/SymphonyModal.tsx",
+					"required": true,
+					"sourceStatus": "resolved",
+					"resolvedSourcePath": "capture/docs/symphony/projects-browse-reference.png",
+					"fallbackAssetIds": ["symphony-projects-hero"],
+					"notes": "Source type: screenshot fallback. Resolved from the checked-in Symphony projects screenshot copied into capture/docs/symphony/projects-browse-reference.png. A safe live attempt succeeded via `pnpm dev:demo` on 2026-03-10, but the fresh demo profile did not expose seeded feature data rich enough for autonomous end-to-end capture."
+				}
+			]
+		},
+		{
+			"sceneId": "symphony-standalone-issue-detail",
+			"sceneNumber": 2,
+			"purpose": "Show the issue detail and Auto Run document preview before activation so the work feels concrete.",
+			"captureIds": ["symphony-projects-browse", "symphony-issue-detail-preview"],
+			"assetPlaceholderIds": ["symphony-projects-hero", "symphony-doc-preview-inset"],
+			"recordingPath": "capture/recordings/symphony/s02-symphony-standalone-issue-detail.mov",
+			"cropPlan": [
+				{
+					"ratio": "16:9",
+					"framing": "Use the authored 1920x1080 master frame for capture logging and trims.",
+					"safeZone": "Keep the full master frame available so later trims can derive square and vertical crops without re-recording."
+				},
+				{
+					"ratio": "1:1",
+					"framing": "Center the selected project, issue detail, and activation CTA while secondary repository chrome compresses into the side safe zone.",
+					"safeZone": "Keep `Projects`, issue status, and `Start Symphony` inside the central 1080x1080 crop so the handoff remains readable without voiceover."
+				},
+				{
+					"ratio": "9:16",
+					"framing": "Use vertical camera moves from project list to issue detail and then into the `Create Symphony Agent` handoff rather than showing the entire modal width at once.",
+					"safeZone": "Protect the selected issue, document preview label, and activation controls inside a stacked vertical safe zone with supporting details demoted to inserts."
+				}
+			],
+			"sources": [
+				{
+					"captureId": "symphony-projects-browse",
+					"plannedMode": "live-capture",
+					"sourceRef": "src/renderer/components/SymphonyModal.tsx",
+					"required": true,
+					"sourceStatus": "resolved",
+					"resolvedSourcePath": "capture/docs/symphony/projects-browse-reference.png",
+					"fallbackAssetIds": ["symphony-projects-hero", "symphony-doc-preview-inset"],
+					"notes": "Source type: screenshot fallback. Resolved from the checked-in Symphony projects screenshot copied into capture/docs/symphony/projects-browse-reference.png. A safe live attempt succeeded via `pnpm dev:demo` on 2026-03-10, but the fresh demo profile did not expose seeded feature data rich enough for autonomous end-to-end capture."
+				},
+				{
+					"captureId": "symphony-issue-detail-preview",
+					"plannedMode": "live-capture",
+					"sourceRef": "src/renderer/components/SymphonyModal.tsx",
+					"required": true,
+					"sourceStatus": "resolved",
+					"resolvedSourcePath": "capture/docs/symphony/issue-detail-reference.png",
+					"fallbackAssetIds": ["symphony-projects-hero", "symphony-doc-preview-inset"],
+					"notes": "Source type: screenshot fallback. Resolved from the checked-in issue detail screenshot copied into capture/docs/symphony/issue-detail-reference.png so the document preview remains grounded in shipped UI. A safe live attempt succeeded via `pnpm dev:demo` on 2026-03-10, but the fresh demo profile did not expose seeded feature data rich enough for autonomous end-to-end capture."
+				}
+			]
+		},
+		{
+			"sceneId": "symphony-standalone-create-agent",
+			"sceneNumber": 3,
+			"purpose": "Turn browsing into a decisive handoff.",
+			"captureIds": ["symphony-issue-detail-preview", "symphony-create-agent-modal"],
+			"assetPlaceholderIds": ["symphony-create-agent-focus"],
+			"recordingPath": "capture/recordings/symphony/s03-symphony-standalone-create-agent.mov",
+			"cropPlan": [
+				{
+					"ratio": "16:9",
+					"framing": "Use the authored 1920x1080 master frame for capture logging and trims.",
+					"safeZone": "Keep the full master frame available so later trims can derive square and vertical crops without re-recording."
+				},
+				{
+					"ratio": "1:1",
+					"framing": "Center the selected project, issue detail, and activation CTA while secondary repository chrome compresses into the side safe zone.",
+					"safeZone": "Keep `Projects`, issue status, and `Start Symphony` inside the central 1080x1080 crop so the handoff remains readable without voiceover."
+				},
+				{
+					"ratio": "9:16",
+					"framing": "Use vertical camera moves from project list to issue detail and then into the `Create Symphony Agent` handoff rather than showing the entire modal width at once.",
+					"safeZone": "Protect the selected issue, document preview label, and activation controls inside a stacked vertical safe zone with supporting details demoted to inserts."
+				}
+			],
+			"sources": [
+				{
+					"captureId": "symphony-issue-detail-preview",
+					"plannedMode": "live-capture",
+					"sourceRef": "src/renderer/components/SymphonyModal.tsx",
+					"required": true,
+					"sourceStatus": "resolved",
+					"resolvedSourcePath": "capture/docs/symphony/issue-detail-reference.png",
+					"fallbackAssetIds": ["symphony-create-agent-focus"],
+					"notes": "Source type: screenshot fallback. Resolved from the checked-in issue detail screenshot copied into capture/docs/symphony/issue-detail-reference.png so the document preview remains grounded in shipped UI. A safe live attempt succeeded via `pnpm dev:demo` on 2026-03-10, but the fresh demo profile did not expose seeded feature data rich enough for autonomous end-to-end capture."
+				},
+				{
+					"captureId": "symphony-create-agent-modal",
+					"plannedMode": "live-capture",
+					"sourceRef": "src/renderer/components/AgentCreationDialog.tsx",
+					"required": true,
+					"sourceStatus": "resolved",
+					"resolvedSourcePath": "capture/docs/symphony/create-agent-reference.png",
+					"fallbackAssetIds": ["symphony-create-agent-focus"],
+					"notes": "Source type: screenshot fallback with copy drift. Resolved from the checked-in `Create Symphony Agent` reference screenshot copied into capture/docs/symphony/create-agent-reference.png, but the current dialog should keep the shipped `Create Symphony Agent` title and current provider, session, and working-directory fields from `AgentCreationDialog.tsx`. A safe live attempt succeeded via `pnpm dev:demo` on 2026-03-10, but the fresh demo profile did not expose seeded feature data rich enough for autonomous end-to-end capture."
+				}
+			]
+		},
+		{
+			"sceneId": "symphony-standalone-setup-proof",
+			"sceneNumber": 4,
+			"purpose": "Prove the orchestration Maestro performs during activation.",
+			"captureIds": ["symphony-create-agent-modal", "symphony-setup-proof"],
+			"assetPlaceholderIds": ["symphony-create-agent-focus", "symphony-automation-checklist"],
+			"recordingPath": "capture/recordings/symphony/s04-symphony-standalone-setup-proof.mov",
+			"cropPlan": [
+				{
+					"ratio": "16:9",
+					"framing": "Use the authored 1920x1080 master frame for capture logging and trims.",
+					"safeZone": "Keep the full master frame available so later trims can derive square and vertical crops without re-recording."
+				},
+				{
+					"ratio": "1:1",
+					"framing": "Center the selected project, issue detail, and activation CTA while secondary repository chrome compresses into the side safe zone.",
+					"safeZone": "Keep `Projects`, issue status, and `Start Symphony` inside the central 1080x1080 crop so the handoff remains readable without voiceover."
+				},
+				{
+					"ratio": "9:16",
+					"framing": "Use vertical camera moves from project list to issue detail and then into the `Create Symphony Agent` handoff rather than showing the entire modal width at once.",
+					"safeZone": "Protect the selected issue, document preview label, and activation controls inside a stacked vertical safe zone with supporting details demoted to inserts."
+				}
+			],
+			"sources": [
+				{
+					"captureId": "symphony-create-agent-modal",
+					"plannedMode": "live-capture",
+					"sourceRef": "src/renderer/components/AgentCreationDialog.tsx",
+					"required": true,
+					"sourceStatus": "resolved",
+					"resolvedSourcePath": "capture/docs/symphony/create-agent-reference.png",
+					"fallbackAssetIds": ["symphony-create-agent-focus", "symphony-automation-checklist"],
+					"notes": "Source type: screenshot fallback with copy drift. Resolved from the checked-in `Create Symphony Agent` reference screenshot copied into capture/docs/symphony/create-agent-reference.png, but the current dialog should keep the shipped `Create Symphony Agent` title and current provider, session, and working-directory fields from `AgentCreationDialog.tsx`. A safe live attempt succeeded via `pnpm dev:demo` on 2026-03-10, but the fresh demo profile did not expose seeded feature data rich enough for autonomous end-to-end capture."
+				},
+				{
+					"captureId": "symphony-setup-proof",
+					"plannedMode": "derived-asset",
+					"sourceRef": "src/main/services/symphony-runner.ts",
+					"required": true,
+					"sourceStatus": "resolved",
+					"resolvedSourcePath": "docs/research/reconstructions/symphony-setup-proof-reconstruction.md",
+					"fallbackAssetIds": ["symphony-create-agent-focus", "symphony-automation-checklist"],
+					"notes": "Source type: reconstructed UI. Resolved to the Symphony setup-proof reconstruction note, with the machine-readable companion asset in capture/derived/symphony/setup-checklist.json."
+				}
+			]
+		},
+		{
+			"sceneId": "symphony-standalone-active-proof",
+			"sceneNumber": 5,
+			"purpose": "Show the contribution as a live Maestro object instead of a one-off dialog.",
+			"captureIds": ["symphony-active-proof"],
+			"assetPlaceholderIds": ["symphony-active-card-proof"],
+			"recordingPath": "capture/recordings/symphony/s05-symphony-standalone-active-proof.mov",
+			"cropPlan": [
+				{
+					"ratio": "16:9",
+					"framing": "Use the authored 1920x1080 master frame for capture logging and trims.",
+					"safeZone": "Keep the full master frame available so later trims can derive square and vertical crops without re-recording."
+				},
+				{
+					"ratio": "1:1",
+					"framing": "Center the selected project, issue detail, and activation CTA while secondary repository chrome compresses into the side safe zone.",
+					"safeZone": "Keep `Projects`, issue status, and `Start Symphony` inside the central 1080x1080 crop so the handoff remains readable without voiceover."
+				},
+				{
+					"ratio": "9:16",
+					"framing": "Use vertical camera moves from project list to issue detail and then into the `Create Symphony Agent` handoff rather than showing the entire modal width at once.",
+					"safeZone": "Protect the selected issue, document preview label, and activation controls inside a stacked vertical safe zone with supporting details demoted to inserts."
+				}
+			],
+			"sources": [
+				{
+					"captureId": "symphony-active-proof",
+					"plannedMode": "live-capture",
+					"sourceRef": "src/renderer/components/SymphonyModal.tsx",
+					"required": true,
+					"sourceStatus": "resolved",
+					"resolvedSourcePath": "capture/docs/symphony/active-card-reference.png",
+					"fallbackAssetIds": ["symphony-active-card-proof"],
+					"notes": "Source type: screenshot fallback with state drift. Resolved from the checked-in active contribution screenshot copied into capture/docs/symphony/active-card-reference.png, but the current product should render draft PR visibility, sync affordances, progress, and `Ready for Review` behavior from `SymphonyModal.tsx` plus `symphony-runner.ts`. A safe live attempt succeeded via `pnpm dev:demo` on 2026-03-10, but the fresh demo profile did not expose seeded feature data rich enough for autonomous end-to-end capture."
+				}
+			]
+		},
+		{
+			"sceneId": "symphony-standalone-history-stats",
+			"sceneNumber": 6,
+			"purpose": "Close with measurable proof that discovery became contribution history.",
+			"captureIds": ["symphony-history-stats-proof"],
+			"assetPlaceholderIds": ["symphony-history-proof", "symphony-stats-proof"],
+			"recordingPath": "capture/recordings/symphony/s06-symphony-standalone-history-stats.mov",
+			"cropPlan": [
+				{
+					"ratio": "16:9",
+					"framing": "Use the authored 1920x1080 master frame for capture logging and trims.",
+					"safeZone": "Keep the full master frame available so later trims can derive square and vertical crops without re-recording."
+				},
+				{
+					"ratio": "1:1",
+					"framing": "Center the selected project, issue detail, and activation CTA while secondary repository chrome compresses into the side safe zone.",
+					"safeZone": "Keep `Projects`, issue status, and `Start Symphony` inside the central 1080x1080 crop so the handoff remains readable without voiceover."
+				},
+				{
+					"ratio": "9:16",
+					"framing": "Use vertical camera moves from project list to issue detail and then into the `Create Symphony Agent` handoff rather than showing the entire modal width at once.",
+					"safeZone": "Protect the selected issue, document preview label, and activation controls inside a stacked vertical safe zone with supporting details demoted to inserts."
+				}
+			],
+			"sources": [
+				{
+					"captureId": "symphony-history-stats-proof",
+					"plannedMode": "live-capture",
+					"sourceRef": "src/renderer/components/SymphonyModal.tsx",
+					"required": true,
+					"sourceStatus": "resolved",
+					"resolvedSourcePath": "capture/docs/symphony/stats-proof-reference.png",
+					"fallbackAssetIds": ["symphony-history-proof", "symphony-stats-proof"],
+					"notes": "Source type: screenshot fallback. Resolved from the checked-in Symphony stats screenshot copied into capture/docs/symphony/stats-proof-reference.png, with capture/docs/symphony/history-proof-reference.png tracked as the paired review-state fallback asset for the same closing beat. A safe live attempt succeeded via `pnpm dev:demo` on 2026-03-10, but the fresh demo profile did not expose seeded feature data rich enough for autonomous end-to-end capture."
+				}
+			]
+		}
+	],
+	"aspectRatioIntent": {
+		"primary": "16:9",
+		"adaptations": [
+			{
+				"ratio": "1:1",
+				"framing": "Center the selected project, issue detail, and activation CTA while secondary repository chrome compresses into the side safe zone.",
+				"safeZone": "Keep `Projects`, issue status, and `Start Symphony` inside the central 1080x1080 crop so the handoff remains readable without voiceover."
+			},
+			{
+				"ratio": "9:16",
+				"framing": "Use vertical camera moves from project list to issue detail and then into the `Create Symphony Agent` handoff rather than showing the entire modal width at once.",
+				"safeZone": "Protect the selected issue, document preview label, and activation controls inside a stacked vertical safe zone with supporting details demoted to inserts."
+			}
+		]
+	}
+}
